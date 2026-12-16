@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawCare Admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!--Admin log in-->
+    <section data-screen="login">
+        <form>
+            <h2><img src="Teal Minimalist Pet Care Logo.png" width="80">PawCare</h2>
+            <h3>Welcome Admin!</h3>
+            <label>Email Address:</label>
+            <div><input type="text" placeholder="admin@gmail.com" value="admin@gmail.com"></div>
+            <label>Password:</label>
+            <div><input type="password" placeholder="Enter your Password" value="admin123"></div>
+            <input type="checkbox">Keep me logged in
+            <div><button type="button">Log in</button></div>
+        </form>
+    </section>
+
+    <!--Pet Record Management-->
+    <section data-screen="records">
+        <div data-head>
+            <h3>Pet Record Management</h3>
+            <button type="button" data-add>+ Add Pet</button>
+        </div>
+        <div data-tabs>
+            <button type="button">Active</button> <button type="button">Archived</button>
+        </div>
+        <div data-list>
+            <div data-pet data-id="P-0102" data-breed="Labrador" data-type="Dog" data-age="4" data-gender="Male" data-weight="18" data-health="Healthy" data-status="Adopted" data-owner="Mira Kirah">
+                <p><img src="istockphoto-2190284869-612x612.jpg" width="150"></p>
+                <div>P-0102</div>
+                <b>Biscuit</b>
+                <div>Labrador</div>
+                <span data-chip>Adopted</span>
+                <div><button type="button">View</button> <button type="button">Archive</button></div>
+            </div>
+            <div data-pet data-id="P-0103" data-breed="Siamese" data-type="Cat" data-age="2" data-gender="Female" data-weight="4" data-health="Mild Arthritis" data-status="Pending" data-owner="">
+                <p><img src="b62f7464bc37d0e59e8b1daf9465017c.webp" width="150"></p>
+                <div>P-0103</div>
+                <b>Luna</b>
+                <div>Siamese</div>
+                <span data-chip>Pending</span>
+                <div><button type="button">View</button> <button type="button">Archive</button></div>
+            </div>
+            <div data-pet data-id="P-0104" data-breed="Aspin" data-type="Dog" data-age="5" data-gender="Male" data-weight="14" data-health="Healthy" data-status="Available" data-owner="">
+                <p><img src="da2bbaaeb5f02ad4aed5cd712728a09d.webp" width="150"></p>
+                <div>P-0104</div>
+                <b>Tiger</b>
+                <div>Aspin</div>
+                <span data-chip>Available</span>
+                <div><button type="button">View</button> <button type="button">Archive</button></div>
+            </div>
+            <div data-pet data-id="P-0105" data-breed="Rabbit" data-type="Rabbit" data-age="1" data-gender="Female" data-weight="2" data-health="Healthy" data-status="Available" data-owner="">
+                <p><img src="a-white-rabbit-sitting-on-a-pink-background-free-photo.webp" width="150"></p>
+                <div>P-0105</div>
+                <b>Pumpkin</b>
+                <div>Rabbit</div>
+                <span data-chip>Available</span>
+                <div><button type="button">View</button> <button type="button">Archive</button></div>
+            </div>
+        </div>
+    </section>
+
+    <!--Create Pet Record-->
+    <section data-screen="create">
+        <h3>&larr; Create Pet Record</h3>
+        <form>
+            <label>Type:</label>
+            <div data-seg="type"><button type="button">Dog</button> <button type="button">Cat</button></div>
+            <label>Photo:</label>
+            <div data-photo><img src="paw.jpg" alt="Pet photo preview" width="72"><input type="file" id="n-photo" accept="image/*"></div>
+            <label>Name:</label>
+            <div><input type="text" id="n-name" placeholder="Enter pet name"></div>
+            <label>Age:</label>
+            <div><input type="text" id="n-age" placeholder="Years"></div>
+            <label>Gender:</label>
+            <div data-seg="gender"><button type="button">Male</button> <button type="button">Female</button></div>
+            <label>Weight (kg):</label>
+            <div><input type="text" id="n-weight" placeholder="Enter weight"></div>
+            <label>Breed:</label>
+            <div><input type="text" id="n-breed" placeholder="Enter breed"></div>
+            <label>Health Condition:</label>
+            <div><input type="text" id="n-health" placeholder="Enter health condition"></div>
+            <label>Status:</label>
+            <div><select id="n-status"><option>Available</option><option>Pending</option><option>Adopted</option></select></div>
+            <div><button type="button">Add</button></div>
+        </form>
+    </section>
+
+    <!--Pet record details-->
+    <section data-screen="detail">
+        <h3>&larr; Pet Records</h3>
+        <div data-card>
+            <p><img src="istockphoto-2190284869-612x612.jpg" width="150"></p>
+            <b data-f="name">Biscuit</b>
+            <div data-f="sub">P-0102 · Labrador</div>
+            <div data-f="chips"><span>Male</span> <span>4 years old</span> <span>18kg</span></div>
+            <label>Health Condition:</label>
+            <div><input type="text" id="d-health"></div>
+            <label>Status:</label>
+            <div><select id="d-status"><option>Available</option><option>Pending</option><option>Adopted</option></select></div>
+            <div data-owner>
+                <img src="jennieprofile.webp" width="50">
+                <div><b>Mira Kirah</b><br>Pet owner<br>+63 951 1121 371</div>
+            </div>
+            <div><button type="button">Update</button></div>
+            <h4>History</h4>
+            <ul data-history></ul>
+        </div>
+    </section>
+
+    <!--Updated-->
+    <section data-screen="updated">
+        <div>
+            <div>&larr;</div>
+            <img src="health saved.png" width="100">
+            <div>Pet Records Updated</div>
+            <div><a href="">view records</a></div>
+        </div>
+    </section>
+
+    <!--Training-->
+    <section data-screen="training">
+        <h3>Pet Training Session</h3>
+        <h4>Select a pet</h4>
+        <div data-pets>
+            <label><img src="istockphoto-2190284869-612x612.jpg" width="60"><div><b>Biscuit</b><p>Labrador · 4 years old</p></div><input type="radio" name="tpet" value="Biscuit" checked></label>
+            <label><img src="da2bbaaeb5f02ad4aed5cd712728a09d.webp" width="60"><div><b>Tiger</b><p>Aspin · 5 years old</p></div><input type="radio" name="tpet" value="Tiger"></label>
+        </div>
+        <h4>Training schedule</h4>
+        <div data-sched>
+            <label><div><b>Basic obedience</b><p>Saturdays · 9:00 AM · 4 weeks</p></div><input type="radio" name="tsched" value="Basic obedience" checked></label>
+            <label><div><b>Leash and recall</b><p>Wednesdays · 4:00 PM · 3 weeks</p></div><input type="radio" name="tsched" value="Leash and recall"></label>
+        </div>
+        <h4>Session details</h4>
+        <form>
+            <label>Trainer:</label>
+            <div><input type="text" id="t-trainer" value="Coach Dela Cruz"></div>
+            <label>Location:</label>
+            <div><input type="text" id="t-loc" value="Animat St. PawCare Bacolod City"></div>
+            <label>Notes:</label>
+            <div><input type="text" id="t-notes" placeholder="Short notes for this session"></div>
+            <div><button type="button">Save Session</button></div>
+        </form>
+    </section>
+
+    <!--Training saved-->
+    <section data-screen="trainsaved">
+        <div>
+            <div>&larr;</div>
+            <img src="sched.png" width="100">
+            <div>Pet Training Session Saved</div>
+            <div data-summary></div>
+            <div><a href="">back to training</a></div>
+        </div>
+    </section>
+
+    <!--Payment-->
+    <section data-screen="pay">
+        <h3>Payment</h3>
+        <h4>Amount Due</h4>
+        <div data-bill>
+            <div><span>Adoption Fee (Biscuit)</span><span>&#8369;2,500.00</span></div>
+            <div><span>Vaccination Package</span><span>&#8369;1,200.00</span></div>
+            <div><span>Vet Consultation</span><span>&#8369;500.00</span></div>
+            <div><span>Training (2 x &#8369;800)</span><span>&#8369;1,600.00</span></div>
+            <div data-total><span>TOTAL DUE</span><span>&#8369;5,800.00</span></div>
+        </div>
+        <h4>Payment Method</h4>
+        <div data-methods>
+            <label><span>GCash</span><input type="radio" name="pm" value="GCash" checked></label>
+            <label><span>Credit or Debit Card</span><input type="radio" name="pm" value="Credit or Debit Card"></label>
+            <label><span>Pay at the Counter</span><input type="radio" name="pm" value="the Counter"></label>
+        </div>
+        <button type="button">PAY &#8369;5,800.00</button>
+    </section>
+
+    <!--Receipt-->
+    <section data-screen="paid">
+        <div data-success>&#10003; Payment Successful</div>
+        <div data-receipt>
+            <h3>PawCare Receipt</h3>
+            <div>NO. R-2026-00418</div>
+            <div data-rdate></div>
+            <div data-bill>
+                <div><span>Adoption Fee (Biscuit)</span><span>&#8369;2,500.00</span></div>
+                <div><span>Vaccination Package</span><span>&#8369;1,200.00</span></div>
+                <div><span>Vet Consultation</span><span>&#8369;500.00</span></div>
+                <div><span>Training (2 x &#8369;800)</span><span>&#8369;1,600.00</span></div>
+                <div data-total><span>TOTAL PAID</span><span>&#8369;5,800.00</span></div>
+            </div>
+        </div>
+        <div data-actions><button type="button">Download Receipt</button> <button type="button">Close</button></div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
